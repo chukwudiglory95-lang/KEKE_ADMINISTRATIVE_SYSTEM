@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FaExclamationCircle } from "react-icons/fa";
 import PageHeader from "../../components/layout/PageHeader";
 import DataTable from "../../components/tables/DataTable";
+import DeleteButton from "../../components/common/DeleteButton";
 import LogComplaintModal from "../../components/modals/LogComplaintModal";
 import { COMPLAINT_STATUS_BADGE } from "../../constants";
 
@@ -13,21 +14,40 @@ const INITIAL_COMPLAINTS = [
   { id: "CMP-0085", member: "Chinedu Okafor", category: "Permit Delay", date: "Aug 27, 2025", status: "Open" },
 ];
 
-const columns = [
-  { key: "id", label: "Complaint No" },
-  { key: "member", label: "Member" },
-  { key: "category", label: "Category" },
-  { key: "date", label: "Date" },
-  {
-    key: "status",
-    label: "Status",
-    render: (c) => <span className={`badge ${COMPLAINT_STATUS_BADGE[c.status]}`}>{c.status}</span>,
-  },
-];
-
 export default function Complaints() {
   const [complaints, setComplaints] = useState(INITIAL_COMPLAINTS);
   const [showLog, setShowLog] = useState(false);
+
+  // TODO: with a backend this becomes e.g. api.delete(`/complaints/${id}`)
+  const handleDelete = (complaint) => {
+    setComplaints((prev) => prev.filter((c) => c.id !== complaint.id));
+  };
+
+  const columns = [
+    { key: "id", label: "Complaint No" },
+    { key: "member", label: "Member" },
+    { key: "category", label: "Category" },
+    { key: "date", label: "Date" },
+    {
+      key: "status",
+      label: "Status",
+      render: (c) => <span className={`badge ${COMPLAINT_STATUS_BADGE[c.status]}`}>{c.status}</span>,
+    },
+    {
+      key: "actions",
+      label: "",
+      sortable: false,
+      render: (c) => (
+        <div className="row-actions">
+          <DeleteButton
+            itemType="Complaint"
+            itemName={`${c.id} — ${c.member} (${c.category})`}
+            onConfirm={() => handleDelete(c)}
+          />
+        </div>
+      ),
+    },
+  ];
 
   return (
     <>

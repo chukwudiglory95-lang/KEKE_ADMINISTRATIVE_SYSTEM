@@ -14,7 +14,7 @@ const INITIAL_MEMBERS = [
   { id: "KERA-0189", name: "Chinedu Okafor", membershipNo: "KERA-0189", phone: "0705 221 8890", union: "Nyanya Union", route: "Nyanya - CBD", kekeNo: "KK-0189", status: "Active", fee: "Paid" },
   { id: "KERA-0301", name: "Musa Abdullahi", membershipNo: "KERA-0301", phone: "0812 903 4471", union: "Kubwa Union", route: "Kubwa - Zuba", kekeNo: "KK-0301", status: "Pending", fee: "Owing" },
   { id: "KERA-0098", name: "Ibrahim Yusuf", membershipNo: "KERA-0098", phone: "0906 774 2201", union: "Lugbe Union", route: "Lugbe - Apo", kekeNo: "KK-0098", status: "Active", fee: "Paid" },
-  { id: "KERA-0410", name: "Emeka Johnson", membershipNo: "KERA-0410", phone: "0701 336 9982", union: " Gwarinpa Union", route: " Gwarinpa - Life Camp ", kekeNo: "KK-0410", status: "Suspended", fee: "Owing" },
+  { id: "KERA-0410", name: "Emeka Johnson", membershipNo: "KERA-0410", phone: "0701 336 9982", union: "Gwarinpa Union", route: "Gwarinpa - Life Camp", kekeNo: "KK-0410", status: "Suspended", fee: "Owing" },
 ];
 
 export default function Members() {

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FaMoneyCheckAlt, FaPen } from "react-icons/fa";
 import PageHeader from "../../components/layout/PageHeader";
 import DataTable from "../../components/tables/DataTable";
+import DeleteButton from "../../components/common/DeleteButton";
 import RecordPaymentModal from "../../components/modals/RecordPaymentModal";
 import { PAYMENT_STATUS_BADGE } from "../../constants";
 
@@ -19,6 +20,15 @@ export default function Payments() {
   const [payments, setPayments] = useState(INITIAL_PAYMENTS);
   const [showRecord, setShowRecord] = useState(false);
   const [editingPayment, setEditingPayment] = useState(null);
+
+  const handleUpdate = (updatedPayment) => {
+    setPayments((prev) => prev.map((p) => (p.id === updatedPayment.id ? { ...p, ...updatedPayment } : p)));
+  };
+
+  // TODO: with a backend this becomes e.g. api.delete(`/payments/${id}`)
+  const handleDelete = (payment) => {
+    setPayments((prev) => prev.filter((p) => p.id !== payment.id));
+  };
 
   const columns = [
     { key: "id", label: "Payment ID" },
@@ -38,16 +48,19 @@ export default function Payments() {
       label: "",
       sortable: false,
       render: (p) => (
-        <button className="btn-outline" onClick={() => setEditingPayment(p)} title="Edit Payment">
-          <FaPen />
-        </button>
+        <div className="row-actions">
+          <button className="btn-outline" onClick={() => setEditingPayment(p)} title="Edit Payment">
+            <FaPen />
+          </button>
+          <DeleteButton
+            itemType="Payment"
+            itemName={`${p.id} — ${p.member}, ${p.amount}`}
+            onConfirm={() => handleDelete(p)}
+          />
+        </div>
       ),
     },
   ];
-
-  const handleUpdate = (updatedPayment) => {
-    setPayments((prev) => prev.map((p) => (p.id === updatedPayment.id ? { ...p, ...updatedPayment } : p)));
-  };
 
   return (
     <>

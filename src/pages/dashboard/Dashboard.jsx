@@ -29,6 +29,7 @@ import {
 import { Link } from "react-router-dom";
 import PageHeader from "../../components/layout/PageHeader";
 import Avatar from "../../components/common/Avatar";
+import ExploreButton from "../../components/common/ExploreButton";
 
 // Point this at whichever file you want in the hero — e.g. your
 // background-cleaned "slazzer-edit-image.png", or plain "keke.jpg".
@@ -124,7 +125,9 @@ export default function Dashboard() {
           <span className="hero-eyebrow">Keke Administration System</span>
           <h2>Manage Your Keke Union Professionally</h2>
           <p>Register riders, monitor payments, manage unions, generate reports and oversee every activity from one dashboard.</p>
-          <button className="hero-btn">Explore Dashboard →</button>
+          <button className="hero-btn">
+            <ExploreButton /></button>
+          
         </div>
         <div className="hero-image">
           <img src={heroPhoto} alt="Row of registered kekes" className="hero-photo-art" />

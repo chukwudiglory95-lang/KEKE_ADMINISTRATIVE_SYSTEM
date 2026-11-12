@@ -8,6 +8,7 @@ import {
 } from "react-icons/fa";
 import PageHeader from "../../components/layout/PageHeader";
 import Avatar from "../../components/common/Avatar";
+import DeleteButton from "../../components/common/DeleteButton";
 import ComposeMessageModal from "../../components/modals/ComposeMessageModal";
 import "./messages.css";
 
@@ -99,6 +100,16 @@ export default function Messages() {
     setInbox((prev) => prev.map((m) => (m.id === id ? { ...m, unread: false } : m)));
   };
 
+  // TODO: with a backend this becomes e.g. api.delete(`/messages/${id}`)
+  const deleteMessage = (message) => {
+    if (tab === "inbox") {
+      setInbox((prev) => prev.filter((m) => m.id !== message.id));
+    } else {
+      setSent((prev) => prev.filter((m) => m.id !== message.id));
+    }
+    setOpenId((prev) => (prev === message.id ? null : prev));
+  };
+
   const messages = tab === "inbox" ? inbox : sent;
 
   return (
@@ -169,6 +180,12 @@ export default function Messages() {
                   </div>
 
                   {m.unread && <span className="message-unread-dot" />}
+
+                  <DeleteButton
+                    itemType="Message"
+                    itemName={m.subject}
+                    onConfirm={() => deleteMessage(m)}
+                  />
                 </li>
               );
             })}
