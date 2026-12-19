@@ -125,8 +125,8 @@ export default function Dashboard() {
           <span className="hero-eyebrow">Keke Administration System</span>
           <h2>Manage Your Keke Union Professionally</h2>
           <p>Register riders, monitor payments, manage unions, generate reports and oversee every activity from one dashboard.</p>
-          <button className="hero-btn">
-            <ExploreButton /></button>
+        
+            <ExploreButton />
           
         </div>
         <div className="hero-image">

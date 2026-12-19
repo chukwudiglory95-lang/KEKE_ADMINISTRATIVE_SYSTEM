@@ -1,8 +1,11 @@
 import { createHashRouter } from "react-router-dom";
 
-import ProtectedRoute from "./ProtectedRoute";
+import ProtectedRoute from "./Protectedroute";
 import DashboardLayout from "../components/layout/Dashboardlayout";
 
+import AboutPage from "../pages/landing/AboutPage";
+import FeaturesPage from "../pages/landing/FeaturesPage";
+import ContactPage from "../pages/landing/ContactPage";
 import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
 
@@ -20,13 +23,19 @@ import ActivityLog from "../pages/activity/ActivityLog";
 import Messages from "../pages/messages/Messages";
 import Profile from "../pages/profile/Profile";
 
+// Hash router: addresses look like  .../#/members  and keep working on
+// GitHub Pages. (The Home page is not listed here: visitors who are not
+// signed in see it at "/" through ProtectedRoute.)
 const router = createHashRouter([
-  // Public auth pages — no sidebar/navbar chrome
+  // Public pages: no sidebar or navbar
+  { path: "/about", element: <AboutPage /> },
+  { path: "/features", element: <FeaturesPage /> },
+  { path: "/contact", element: <ContactPage /> },
   { path: "/login", element: <Login /> },
   { path: "/register", element: <Register /> },
 
-  // Everything below requires a session — ProtectedRoute redirects to
-  // /login if there isn't one.
+  // Everything below needs a session. At "/", signed-out visitors see the
+  // landing page; any other address sends them to /login.
   {
     element: <ProtectedRoute />,
     children: [

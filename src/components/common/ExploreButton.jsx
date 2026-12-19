@@ -35,7 +35,7 @@ const STEPS = [
  * Drop-in replacement for the hero banner's "Explore Dashboard" button.
  * Opens a quick tour; every step is a shortcut to that module.
  */
-export default function ExploreButton() {
+export default function ExploreButton({ className = "explore-btn" }) {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
 
@@ -46,7 +46,7 @@ export default function ExploreButton() {
 
   return (
     <>
-      <button type="button" className="hero-btn" onClick={() => setOpen(true)}>
+      <button type="button" className={className} onClick={() => setOpen(true)}>
         Explore Dashboard →
       </button>
 

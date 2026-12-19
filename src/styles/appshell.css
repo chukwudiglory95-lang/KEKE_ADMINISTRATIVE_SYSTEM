@@ -130,7 +130,47 @@ html body #root {
   color: #6b7280;
 }
 
-/* 5) Printing (ID cards, reports): let the page flow normally */
+/* 5) Dialogs (modals): one consistent size system.
+   idcard.css also defines ".modal-panel" (400px wide, centred column, 24px
+   padding) for the ID-card dialog. When it loads after modal.css it squeezes
+   every other dialog and lets their content spill outside the white box.
+   These rules apply only to dialogs that ask for a size (sm / md / lg), so
+   the ID-card dialog itself is left alone. */
+html body .modal-panel:is(.modal-sm, .modal-md, .modal-lg) {
+  width: 100%;
+  padding: 0;
+  gap: 0;
+  align-items: stretch;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+html body .modal-panel.modal-sm { max-width: 400px; }
+html body .modal-panel.modal-md { max-width: 520px; }
+html body .modal-panel.modal-lg { max-width: 720px; }
+
+html body .modal-panel:is(.modal-sm, .modal-md, .modal-lg) .modal-header {
+  flex-shrink: 0;
+  padding: 20px 24px;
+  border-bottom: 1px solid #eef0f6;
+}
+
+html body .modal-panel:is(.modal-sm, .modal-md, .modal-lg) .modal-body {
+  width: 100%;
+  min-height: 0;
+  padding: 20px 24px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+html body .modal-panel:is(.modal-sm, .modal-md, .modal-lg) .modal-actions {
+  flex-shrink: 0;
+  justify-content: flex-end;
+  padding: 16px 24px;
+  border-top: 1px solid #eef0f6;
+}
+
+/* 6) Printing (ID cards, reports): let the page flow normally */
 @media print {
   #root .dashboard,
   #root .dashboard-main,

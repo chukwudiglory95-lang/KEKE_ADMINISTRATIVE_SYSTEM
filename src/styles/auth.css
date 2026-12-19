@@ -1,4 +1,5 @@
 @import "./animations.css";
+@import "./theme.css";
 
 .auth-page {
   min-height: 100vh;
@@ -9,7 +10,7 @@
   gap: 18px;
   padding: 24px;
   box-sizing: border-box;
-  background: linear-gradient(135deg, #0b1550 0%, #14206e 55%, #0b1f4d 100%);
+  background: linear-gradient(135deg, var(--color-primary, #0b1f4d) 0%, var(--color-primary-dark, #081538) 100%);
 }
 
 .auth-card {
@@ -127,7 +128,7 @@
 }
 
 .auth-submit {
-  background: #0b1f4d;
+  background: var(--color-primary, #0b1f4d);
   color: #ffffff;
   border: none;
   padding: 12px 0;
@@ -185,7 +186,7 @@
 
 .auth-input:focus-within {
   background: #ffffff;
-  border-color: #0b1f4d;
+  border-color: var(--color-primary, #0b1f4d);
   box-shadow: 0 0 0 3px rgba(11, 31, 77, 0.08);
 }
 
@@ -204,4 +205,18 @@
 
 .auth-error {
   animation: fade-in-down 0.25s ease both;
+}
+
+/* "Back to home" link above the card */
+.auth-back {
+  align-self: center;
+  color: #c3c9e6;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.auth-back:hover {
+  color: var(--color-secondary, #f4b400);
 }

@@ -1,3 +1,33 @@
+/* The hero button. It has its own class (not "hero-btn") so other
+   stylesheets cannot stretch it; the size below is the original compact one. */
+#root .explore-btn {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 10px;
+  background: var(--color-secondary, #f5a623);
+  color: #171a2e;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+#root .explore-btn:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+#root .explore-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
 .tour-intro {
   margin: 0 0 16px;
   font-size: 13px;
@@ -7,11 +37,13 @@
 
 .tour-list {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+  width: 100%;
 }
 
 .tour-step {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 12px;

@@ -37,6 +37,11 @@ export default function Register() {
 
     // TODO: replace with a real account-creation call, e.g.
     // await api.post("/auth/register", form);
+    // Per the spec, only Super Admin should be able to approve new
+    // Admin accounts — this form can create a "Pending" account instead
+    // of an active one until a Super Admin approves it.
+    // Sign the new user straight in: this is what takes them from the
+    // landing page, through Sign Up, to the dashboard.
     login({
       name: form.fullName,
       email: form.email,
@@ -63,7 +68,13 @@ export default function Register() {
           <label>Full Name</label>
           <div className="auth-input">
             <FaUser />
-            <input type="text" name="fullName" placeholder="Jane Doe" value={form.fullName} onChange={handleChange} />
+            <input
+              type="text"
+              name="fullName"
+              placeholder="Jane Doe"
+              value={form.fullName}
+              onChange={handleChange}
+            />
           </div>
         </div>
 
@@ -71,7 +82,13 @@ export default function Register() {
           <label>Email Address</label>
           <div className="auth-input">
             <FaEnvelope />
-            <input type="email" name="email" placeholder="you@kera-abuja.org" value={form.email} onChange={handleChange} />
+            <input
+              type="email"
+              name="email"
+              placeholder="you@kera-abuja.org"
+              value={form.email}
+              onChange={handleChange}
+            />
           </div>
         </div>
 
@@ -79,7 +96,13 @@ export default function Register() {
           <label>Phone Number</label>
           <div className="auth-input">
             <FaPhone />
-            <input type="text" name="phone" placeholder="0803 000 0000" value={form.phone} onChange={handleChange} />
+            <input
+              type="text"
+              name="phone"
+              placeholder="0803 000 0000"
+              value={form.phone}
+              onChange={handleChange}
+            />
           </div>
         </div>
 
@@ -95,7 +118,13 @@ export default function Register() {
           <label>Password</label>
           <div className="auth-input">
             <FaLock />
-            <input type="password" name="password" placeholder="••••••••" value={form.password} onChange={handleChange} />
+            <input
+              type="password"
+              name="password"
+              placeholder="••••••••"
+              value={form.password}
+              onChange={handleChange}
+            />
           </div>
         </div>
 
@@ -103,11 +132,19 @@ export default function Register() {
           <label>Confirm Password</label>
           <div className="auth-input">
             <FaLock />
-            <input type="password" name="confirmPassword" placeholder="••••••••" value={form.confirmPassword} onChange={handleChange} />
+            <input
+              type="password"
+              name="confirmPassword"
+              placeholder="••••••••"
+              value={form.confirmPassword}
+              onChange={handleChange}
+            />
           </div>
         </div>
 
-        <button type="submit" className="auth-submit">Create Account</button>
+        <button type="submit" className="auth-submit">
+          Create Account
+        </button>
       </form>
     </AuthLayout>
   );

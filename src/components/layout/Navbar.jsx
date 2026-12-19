@@ -21,7 +21,7 @@ export default function Navbar({ onToggleSidebar }) {
 
   const handleLogout = () => {
     logout();
-    navigate("/login");
+    navigate("/");
   };
 
   return (

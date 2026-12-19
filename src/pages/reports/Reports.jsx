@@ -1,5 +1,8 @@
-import { FaFilePdf, FaFileExcel, FaPrint } from "react-icons/fa";
+import { useState } from "react";
+import { FaFilePdf, FaFileExcel, FaPrint, FaHistory } from "react-icons/fa";
 import PageHeader from "../../components/layout/PageHeader";
+import DeleteButton from "../../components/common/DeleteButton";
+import RemovalLog from "../../components/tables/RemovalLog";
 import { exportToPDF, exportToExcel, printReport } from "../../utils/exportUtils";
 
 // Each report has its own column shape + sample rows. In a real build,
@@ -119,7 +122,43 @@ const REPORTS = [
   },
 ];
 
+const FORMATS = {
+  PDF: exportToPDF,
+  Excel: exportToExcel,
+  Print: printReport,
+};
+
 export default function Reports() {
+  const [removed, setRemoved] = useState([]); // report cards taken off this page
+  const [history, setHistory] = useState([]); // recent exports
+
+  const removedTitles = removed.map((e) => e.record.title);
+  const visibleReports = REPORTS.filter((r) => !removedTitles.includes(r.title));
+
+  // Runs the export, then records it in "Recent exports".
+  const generate = (report, format) => {
+    FORMATS[format](report.title, report.columns, report.rows);
+    setHistory((prev) =>
+      [
+        { id: `${report.title}-${format}-${Date.now()}`, title: report.title, format, time: new Date().toLocaleString() },
+        ...prev,
+      ].slice(0, 8)
+    );
+  };
+
+  // A report card is a template, so "delete" takes it off this page and
+  // keeps it in the Removed Reports list, where it can be restored.
+  const removeReport = (report) => {
+    setRemoved((prev) => [
+      { id: `${report.title}-${Date.now()}`, record: report, reason: null, notes: "", removedAt: new Date().toLocaleString() },
+      ...prev,
+    ]);
+  };
+
+  const restoreReport = (entry) => {
+    setRemoved((prev) => prev.filter((e) => e.id !== entry.id));
+  };
+
   return (
     <>
       <PageHeader
@@ -127,29 +166,80 @@ export default function Reports() {
         subtitle="Generate and export membership, payment, and activity reports"
       />
 
+      {visibleReports.length === 0 && (
+        <div className="card">
+          <p style={{ textAlign: "center", color: "#9aa0b4", fontSize: 13, margin: "16px 0" }}>
+            All reports have been removed. Restore them from the list below.
+          </p>
+        </div>
+      )}
+
       <div className="report-grid">
-        {REPORTS.map((r) => (
+        {visibleReports.map((r) => (
           <div key={r.title} className="card report-card">
-            <h4>{r.title}</h4>
+            <div className="report-card-head">
+              <h4>{r.title}</h4>
+              <DeleteButton
+                itemType="Report"
+                itemName={r.title}
+                onConfirm={() => removeReport(r)}
+              />
+            </div>
             <p>{r.detail}</p>
             <div className="report-actions">
-              <button onClick={() => exportToPDF(r.title, r.columns, r.rows)}>
+              <button onClick={() => generate(r, "PDF")}>
                 <FaFilePdf /> PDF
               </button>
-              <button onClick={() => exportToExcel(r.title, r.columns, r.rows)}>
+              <button onClick={() => generate(r, "Excel")}>
                 <FaFileExcel /> Excel
               </button>
-              <button onClick={() => printReport(r.title, r.columns, r.rows)}>
+              <button onClick={() => generate(r, "Print")}>
                 <FaPrint /> Print
               </button>
             </div>
           </div>
         ))}
       </div>
+
+      <RemovalLog
+        title="Removed Reports"
+        entries={removed}
+        nameOf={(report) => report.title}
+        onRestore={restoreReport}
+      />
+
+      {history.length > 0 && (
+        <div className="card removal-log">
+          <div className="removal-log-toggle" style={{ cursor: "default" }}>
+            <FaHistory /> Recent exports <span className="count" style={{ background: "#eef1f8", color: "#4b5170" }}>{history.length}</span>
+            <button
+              type="button"
+              className="btn-outline"
+              style={{ marginLeft: "auto" }}
+              onClick={() => setHistory([])}
+            >
+              Clear all
+            </button>
+          </div>
+          <ul className="removal-list">
+            {history.map((h) => (
+              <li key={h.id} className="removal-item">
+                <div className="removal-info">
+                  <strong>{h.title}</strong>
+                  <small>
+                    <span className="badge badge-blue">{h.format}</span> · {h.time}
+                  </small>
+                </div>
+                <DeleteButton
+                  itemType="Export record"
+                  itemName={`${h.title} (${h.format})`}
+                  onConfirm={() => setHistory((prev) => prev.filter((x) => x.id !== h.id))}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </>
   );
 }
-
-
-
-
